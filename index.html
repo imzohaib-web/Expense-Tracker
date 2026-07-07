@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern personal finance dashboard to track income and expenses." />
+  <title>Expense Tracker | Finance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="page-header">
+      <div class="brand">
+        <img src="assets/icons/wallet.svg" alt="" class="brand-icon" width="28" height="28" />
+        <div>
+          <p class="brand-label">Personal Finance</p>
+          <h1>Expense Tracker</h1>
+        </div>
+      </div>
+      <p class="page-subtitle">Track income, manage expenses, and stay on top of your balance.</p>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <section class="dashboard" aria-label="Financial summary">
+      <article class="stat-card balance-card">
+        <p class="stat-label">Balance</p>
+        <p class="stat-value" id="balance-value">Rs 0</p>
+      </article>
+
+      <article class="stat-card income-card">
+        <p class="stat-label">Total Income</p>
+        <p class="stat-value income" id="income-total">Rs 0</p>
+      </article>
+
+      <article class="stat-card expense-card">
+        <p class="stat-label">Total Expenses</p>
+        <p class="stat-value expense" id="expense-total">Rs 0</p>
+      </article>
+    </section>
+
+    <!-- Add / Edit Form -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 id="form-title">Add Transaction</h2>
+        <p id="form-subtitle">Record a new income or expense entry.</p>
+      </div>
+
+      <form id="transaction-form" class="transaction-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="desc-input">Description</label>
+            <input
+              type="text"
+              id="desc-input"
+              class="form-input"
+              placeholder="e.g. Monthly salary"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="amount-input">Amount</label>
+            <input
+              type="number"
+              id="amount-input"
+              class="form-input"
+              placeholder="0"
+              min="1"
+              step="1"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="category-input">Category</label>
+            <select id="category-input" class="form-input form-select">
+              <option value="" disabled selected>Select category</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="date-input">Date</label>
+            <input type="date" id="date-input" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <div class="type-toggle" role="group" aria-label="Transaction type">
+            <button type="button" class="type-btn active" data-type="expense">Expense</button>
+            <button type="button" class="type-btn" data-type="income">Income</button>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">Add Expense</button>
+          <button type="button" class="cancel-btn" id="cancel-btn" hidden>Cancel</button>
+        </div>
+
+        <div id="form-errors" class="form-errors" hidden aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Transactions -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Transactions</h2>
+        <p>Search, filter, and sort your transaction history.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-field search-field">
+          <label for="search-input">Search</label>
+          <input
+            type="search"
+            id="search-input"
+            class="form-input"
+            placeholder="Search by name or category"
+          />
+        </div>
+
+        <div class="toolbar-field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" class="form-input form-select">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div class="toolbar-field">
+          <label for="type-filter">Type</label>
+          <select id="type-filter" class="form-input form-select">
+            <option value="all">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+
+        <div class="toolbar-field">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" class="form-input form-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highest">Highest amount</option>
+            <option value="lowest">Lowest amount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="ledger-table" id="ledger-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+
+        <p class="empty-state" id="empty-state" hidden>
+          No transactions yet. Add your first income or expense above.
+        </p>
+
+        <p class="empty-state filtered-empty" id="filtered-empty-state" hidden>
+          No transactions match your current search or filters.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
